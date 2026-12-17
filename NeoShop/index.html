@@ -1,0 +1,819 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NeoShop</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="landing" class="landing">
+      <div class="landing-box">
+        <h1>NeoShop</h1>
+        <p>
+          Modern shopping experience with real-time tracking, cart, and
+          user-friendly interface.
+        </p>
+        <div class="landing-actions">
+          <button class="btn blue" onclick="goToLogin()">Get Started</button>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav" id="nav" style="display: none">
+      <div><b>NeoShop</b></div>
+      <div>
+        <button onclick="show('hero')">Home</button>
+        <button onclick="show('home')">Products</button>
+        <button id="cartNav" onclick="show('cart')">
+          Cart <span class="badge" id="count">0</span>
+        </button>
+        <button id="ordersNav" onclick="show('orders')">Orders</button>
+        <button id="trackingNav" onclick="show('tracking')">Tracking</button>
+        <button id="adminBtn" onclick="show('admin')" style="display: none">
+          Admin
+        </button>
+        <button onclick="logout()">Logout</button>
+      </div>
+    </div>
+
+    <div class="auth" id="loginBox" style="display: none">
+      <h2>NeoShop</h2>
+      <input
+        class="input"
+        id="user"
+        placeholder="Username"
+        autocomplete="username"
+        onkeydown="if (event.key === 'Enter') login();"
+      />
+      <input
+        class="input"
+        id="pass"
+        type="password"
+        placeholder="Password"
+        autocomplete="current-password"
+        onkeydown="if (event.key === 'Enter') login();"
+      />
+      <button class="btn blue" onclick="login()">Login</button>
+      <button class="btn" onclick="showRegister()">Register</button>
+      <button class="btn" onclick="backToLanding()">Back to Home</button>
+    </div>
+
+    <div class="auth" id="registerBox" style="display: none">
+      <h2>Register</h2>
+      <input
+        class="input"
+        id="regUser"
+        placeholder="Username"
+        autocomplete="username"
+        onkeydown="if (event.key === 'Enter') register();"
+      />
+      <input
+        class="input"
+        id="regPass"
+        type="password"
+        placeholder="Password"
+        autocomplete="new-password"
+        onkeydown="if (event.key === 'Enter') register();"
+      />
+      <button class="btn green" onclick="register()">Create Account</button>
+      <button class="btn" onclick="backToLanding()">Back to Home</button>
+      <button class="btn" onclick="backToLogin()">Back to Sign In</button>
+    </div>
+
+    <div id="hero" class="page">
+      <div class="hero-inner">
+        <div class="hero-content">
+          <div class="hero-text">
+            <h1>Shop Smarter with NeoShop</h1>
+            <p>
+              Discover premium gadgets, fashion, and modern essentials with fast
+              delivery and real-time tracking.
+            </p>
+            <div class="hero-buttons">
+              <button class="btn blue" onclick="show('home')">Shop Now</button>
+              <button
+                id="heroTrackBtn"
+                class="btn hero-outline"
+                onclick="show('tracking')"
+              >
+                Track Orders
+              </button>
+            </div>
+            <div class="hero-stats">
+              <div>
+                <h3>12+</h3>
+                <span>Products</span>
+              </div>
+              <div>
+                <h3>24/7</h3>
+                <span>Support</span>
+              </div>
+              <div>
+                <h3>Fast</h3>
+                <span>Delivery</span>
+              </div>
+            </div>
+          </div>
+          <div class="hero-image">
+            <img
+              src="https://webandcrafts.com/_next/image?url=https%3A%2F%2Fadmin.wac.co%2Fuploads%2FWhat_is_E_commerce_and_What_are_its_Applications_2_d2eb0d4402.jpg&w=4500&q=90"
+              alt="shopping"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="home" class="page">
+      <h2>Products</h2>
+      <div class="grid" id="products"></div>
+    </div>
+
+    <div id="cart" class="page">
+      <h2>Your Cart</h2>
+      <div id="cartBox"></div>
+      <h3>Total ₱<span id="total">0</span></h3>
+      <button class="btn green" onclick="checkout()">Checkout</button>
+    </div>
+
+    <div id="orders" class="page">
+      <h2>Your Orders</h2>
+      <div id="orderList"></div>
+    </div>
+
+    <div id="tracking" class="page tracking-page">
+      <center><h2>Order Tracking</h2></center>
+      <div id="trackArea" class="track-modern">No active order</div>
+    </div>
+
+    <div id="admin" class="page">
+      <center><h2>Admin Panel</h2></center>
+      <div class="adminBox">
+        <p>Select Order</p>
+        <select id="orderSelect" onchange="showAdminOrderDetails()"></select>
+        <p style="margin-top: 12px">Status</p>
+        <select id="statusSelect">
+          <option value="Ordered">Ordered</option>
+          <option value="Processing">Processing</option>
+          <option value="Shipped">Shipped</option>
+          <option value="Delivered">Delivered</option>
+          <option value="Completed">Completed</option>
+          <option value="Cancelled">Cancelled</option>
+        </select>
+        <div id="adminOrderDetails" class="admin-order-details">
+          Select an order to view its details.
+        </div>
+        <button
+          class="btn blue"
+          style="margin-top: 14px; width: 100%"
+          onclick="updateStatus()"
+        >
+          Update Status
+        </button>
+        <button
+          class="btn"
+          style="
+            background: #ef4444;
+            color: white;
+            width: 100%;
+            margin-top: 10px;
+          "
+          onclick="deleteSelectedOrder()"
+        >
+          Delete Selected Order
+        </button>
+      </div>
+    </div>
+
+    <footer class="footer">© 2026 NeoShop • All rights reserved</footer>
+    <div class="toast" id="toast"></div>
+
+    <script>
+      let currentUser = null;
+      let products = [];
+      let cart = [];
+      let orders = [];
+      let adminOrders = [];
+
+      async function api(url, options = {}) {
+        const response = await fetch(url, {
+          ...options,
+          credentials: "same-origin",
+          headers: {
+            ...(options.body ? { "Content-Type": "application/json" } : {}),
+            ...options.headers,
+          },
+        });
+
+        const data = await response.json().catch(() => ({}));
+
+        if (!response.ok) {
+          throw new Error(data.message || "Something went wrong.");
+        }
+
+        return data;
+      }
+
+      async function init() {
+        document.getElementById("landing").style.display = "flex";
+        await renderProducts();
+
+        try {
+          const data = await api("/api/me");
+          setLoggedInUser(data.user);
+          await loadUserData();
+          show("hero");
+        } catch (err) {
+          currentUser = null;
+        }
+      }
+
+      function setLoggedInUser(user) {
+        currentUser = {
+          id: user.id,
+          user: user.username,
+          role: user.role,
+        };
+
+        document.getElementById("landing").style.display = "none";
+        document.getElementById("loginBox").style.display = "none";
+        document.getElementById("registerBox").style.display = "none";
+        document.getElementById("nav").style.display = "flex";
+        const isAdmin = currentUser.role === "admin";
+        document.getElementById("adminBtn").style.display = isAdmin
+          ? "inline-block"
+          : "none";
+        document.getElementById("cartNav").style.display = isAdmin
+          ? "none"
+          : "inline-block";
+        document.getElementById("ordersNav").style.display = isAdmin
+          ? "none"
+          : "inline-block";
+        document.getElementById("trackingNav").style.display = isAdmin
+          ? "none"
+          : "inline-block";
+        document.getElementById("heroTrackBtn").style.display = isAdmin
+          ? "none"
+          : "inline-block";
+        renderProducts();
+      }
+
+      async function loadUserData() {
+        if (currentUser && currentUser.role === "user") {
+          await Promise.all([loadCart(), loadOrders()]);
+        } else {
+          cart = [];
+          orders = [];
+          updateCart();
+        }
+      }
+
+      async function renderProducts() {
+        const container = document.getElementById("products");
+        container.innerHTML = "<p>Loading products...</p>";
+
+        try {
+          const data = await api("/api/products");
+
+          products = data.map((p) => ({
+            id: p.product_id,
+            name: p.product_name,
+            price: Number(p.price),
+            img: p.image_url,
+          }));
+
+          if (!products.length) {
+            container.innerHTML = "<p>No products available.</p>";
+            return;
+          }
+
+          container.innerHTML = products
+            .map(
+              (p) => `
+          <div class="card">
+            <img src="${p.img}" alt="${p.name}">
+            <div class="card-body">
+              <b>${p.name}</b>
+              <p>₱${p.price.toLocaleString("en-PH")}</p>
+              ${currentUser && currentUser.role === "user" ? `<button class="btn green" onclick="add(${p.id})">Add</button>` : ""}
+            </div>
+          </div>
+        `,
+            )
+            .join("");
+        } catch (err) {
+          console.error(err);
+          container.innerHTML =
+            "<p>Unable to load products. Please try again.</p>";
+        }
+      }
+
+      function goToLogin() {
+        document.getElementById("landing").style.display = "none";
+        document.getElementById("registerBox").style.display = "none";
+        document.getElementById("loginBox").style.display = "block";
+        document.getElementById("user").focus();
+      }
+
+      function goToRegisterLanding() {
+        document.getElementById("landing").style.display = "none";
+        document.getElementById("loginBox").style.display = "none";
+        document.getElementById("registerBox").style.display = "block";
+        document.getElementById("regUser").focus();
+      }
+
+      function backToLanding() {
+        document.getElementById("loginBox").style.display = "none";
+        document.getElementById("registerBox").style.display = "none";
+        document.getElementById("landing").style.display = "flex";
+      }
+
+      async function login() {
+        const username = document.getElementById("user").value.trim();
+        const password = document.getElementById("pass").value;
+
+        if (!username || !password) {
+          return error("Enter your username and password.");
+        }
+
+        try {
+          const data = await api("/api/login", {
+            method: "POST",
+            body: JSON.stringify({ username, password }),
+          });
+
+          setLoggedInUser(data.user);
+          document.getElementById("user").value = "";
+          document.getElementById("pass").value = "";
+
+          await loadUserData();
+          toast("Login successful!");
+          show("hero");
+        } catch (err) {
+          error(err.message);
+        }
+      }
+
+      function showRegister() {
+        document.getElementById("loginBox").style.display = "none";
+        document.getElementById("registerBox").style.display = "block";
+      }
+
+      function backToLogin() {
+        document.getElementById("registerBox").style.display = "none";
+        document.getElementById("landing").style.display = "none";
+        document.getElementById("loginBox").style.display = "block";
+        document.getElementById("user").focus();
+      }
+
+      async function register() {
+        const username = document.getElementById("regUser").value.trim();
+        const password = document.getElementById("regPass").value;
+
+        if (!username || !password) {
+          return error("Fill all fields.");
+        }
+
+        try {
+          const data = await api("/api/register", {
+            method: "POST",
+            body: JSON.stringify({ username, password }),
+          });
+
+          toast(data.message || "Account created successfully!");
+          document.getElementById("regUser").value = "";
+          document.getElementById("regPass").value = "";
+          backToLogin();
+        } catch (err) {
+          error(err.message);
+        }
+      }
+
+      function show(page) {
+        if (!currentUser) {
+          return error("Login required.");
+        }
+
+        const adminPages = ["hero", "home", "admin"];
+        const customerPages = ["hero", "home", "cart", "orders", "tracking"];
+
+        if (currentUser.role === "admin" && !adminPages.includes(page)) {
+          return error("This page is available to customers only.");
+        }
+
+        if (currentUser.role === "user" && page === "admin") {
+          return error("Admin access only.");
+        }
+
+        document.querySelectorAll(".page").forEach((p) => {
+          p.classList.remove("active");
+        });
+
+        document.getElementById(page).classList.add("active");
+
+        if (page === "cart") updateCart();
+        if (page === "orders") renderOrders();
+        if (page === "tracking") renderTracking();
+        if (page === "admin") renderAdmin();
+      }
+
+      async function logout() {
+        try {
+          await api("/api/logout", { method: "POST" });
+
+          currentUser = null;
+          cart = [];
+          orders = [];
+          adminOrders = [];
+
+          updateCart();
+
+          document.getElementById("nav").style.display = "none";
+          document
+            .querySelectorAll(".page")
+            .forEach((p) => p.classList.remove("active"));
+          document.getElementById("loginBox").style.display = "none";
+          document.getElementById("registerBox").style.display = "none";
+          document.getElementById("landing").style.display = "flex";
+
+          toast("Logged out successfully.");
+        } catch (err) {
+          error(err.message);
+        }
+      }
+
+      async function loadCart() {
+        try {
+          const data = await api("/api/cart");
+
+          cart = data.map((item) => ({
+            id: item.product_id,
+            name: item.product_name,
+            price: Number(item.price),
+            img: item.image_url,
+            qty: Number(item.quantity),
+          }));
+
+          updateCart();
+        } catch (err) {
+          error(err.message);
+        }
+      }
+
+      async function add(id) {
+        try {
+          await api("/api/cart", {
+            method: "POST",
+            body: JSON.stringify({ productId: id, quantity: 1 }),
+          });
+
+          await loadCart();
+          toast("Added to cart!");
+        } catch (err) {
+          error(err.message);
+        }
+      }
+
+      function updateCart() {
+        const box = document.getElementById("cartBox");
+        let total = 0;
+
+        if (!cart.length) {
+          box.innerHTML = "<p>Your cart is empty.</p>";
+        } else {
+          box.innerHTML = cart
+            .map((item) => {
+              total += item.price * item.qty;
+
+              return `
+            <div class="cart-item">
+              <div>
+                <b>${item.name}</b>
+                <br>
+                <small>₱${item.price.toLocaleString("en-PH")} each</small>
+              </div>
+              <div>
+                <button onclick="change(${item.id}, -1)">-</button>
+                ${item.qty}
+                <button onclick="change(${item.id}, 1)">+</button>
+                <button onclick="removeItem(${item.id})">Remove</button>
+              </div>
+            </div>
+          `;
+            })
+            .join("");
+        }
+
+        document.getElementById("total").innerText =
+          total.toLocaleString("en-PH");
+        document.getElementById("count").innerText = cart.reduce(
+          (sum, item) => sum + item.qty,
+          0,
+        );
+      }
+
+      async function change(id, amount) {
+        const item = cart.find((x) => x.id === id);
+        if (!item) return;
+
+        const quantity = item.qty + amount;
+
+        try {
+          await api(`/api/cart/${id}`, {
+            method: "PATCH",
+            body: JSON.stringify({ quantity: Math.max(0, quantity) }),
+          });
+
+          await loadCart();
+        } catch (err) {
+          error(err.message);
+        }
+      }
+
+      async function removeItem(id) {
+        try {
+          await api(`/api/cart/${id}`, { method: "DELETE" });
+          await loadCart();
+          toast("Item removed.");
+        } catch (err) {
+          error(err.message);
+        }
+      }
+
+      async function checkout() {
+        if (!cart.length) {
+          return error("Your cart is empty.");
+        }
+
+        if (!confirm("Are you sure you want to place this order?")) return;
+
+        try {
+          const data = await api("/api/checkout", { method: "POST" });
+
+          await loadCart();
+          await loadOrders();
+
+          toast(`Order #${data.orderId} placed successfully!`);
+          show("tracking");
+        } catch (err) {
+          error(err.message);
+        }
+      }
+
+      async function loadOrders() {
+        try {
+          orders = await api("/api/orders");
+        } catch (err) {
+          error(err.message);
+        }
+      }
+
+      function formatDate(value) {
+        const date = new Date(value);
+        return Number.isNaN(date.getTime())
+          ? "Date unavailable"
+          : date.toLocaleString("en-PH");
+      }
+
+      function formatMoney(value) {
+        return Number(value || 0).toLocaleString("en-PH", {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2,
+        });
+      }
+
+      function escapeHTML(value) {
+        return String(value ?? "").replace(
+          /[&<>"']/g,
+          (character) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[character],
+        );
+      }
+
+      function getStatusText(status) {
+        return escapeHTML(status);
+      }
+
+      function renderOrders() {
+        const list = document.getElementById("orderList");
+
+        if (!orders.length) {
+          list.innerHTML = "<p>You have no orders yet.</p>";
+          return;
+        }
+
+        list.innerHTML = orders
+          .map(
+            (order) => `
+        <div class="cart-item">
+          <div>
+            <b>Order #${order.id}</b><br>
+            <small>Placed: ${formatDate(order.date)}</small><br>
+            <small>${order.items.map((item) => `${escapeHTML(item.name)} x${item.qty}`).join(", ")}</small><br>
+            <small>Total: ₱${formatMoney(order.totalAmount)}</small><br>
+            <b>Status: ${getStatusText(order.status)}</b>
+          </div>
+          <div>
+            ${order.status === "Ordered" ? `<button class="btn cancel-btn" onclick="cancelOrder(${order.id})">Cancel Order</button>` : ""}
+          </div>
+        </div>
+      `,
+          )
+          .join("");
+      }
+
+      async function cancelOrder(id) {
+        if (!confirm("Cancel this order?")) return;
+
+        try {
+          await api(`/api/orders/${id}/cancel`, { method: "PATCH" });
+          await loadOrders();
+          renderOrders();
+          renderTracking();
+          toast("Order cancelled.");
+        } catch (err) {
+          error(err.message);
+        }
+      }
+
+      function renderTracking() {
+        const area = document.getElementById("trackArea");
+
+        if (!orders.length) {
+          area.innerHTML = `<div class="emptyTrack">No active order</div>`;
+          return;
+        }
+
+        const steps = [
+          "Ordered",
+          "Processing",
+          "Shipped",
+          "Delivered",
+          "Completed",
+        ];
+
+        area.innerHTML = orders
+          .map((order) => {
+            if (order.status === "Cancelled") {
+              return `
+            <div class="track-card cancelled">
+              <h3>Order #${order.id}</h3>
+              <p><small>Placed: ${formatDate(order.date)}</small></p>
+              <p>${order.items.map((item) => `${escapeHTML(item.name)} x${item.qty}`).join(", ")}</p>
+              <p><b>Total: ₱${formatMoney(order.totalAmount)}</b></p>
+              <p class="status-cancelled">Order Cancelled</p>
+            </div>
+          `;
+            }
+
+            const currentStep = steps.indexOf(order.status);
+
+            return `
+          <div class="track-card">
+            <h3>Order #${order.id}</h3>
+            <p><small>Placed: ${formatDate(order.date)}</small></p>
+            <p><small>${order.items.map((item) => `${escapeHTML(item.name)} x${item.qty}`).join(", ")}</small></p>
+            <p><b>Total: ₱${formatMoney(order.totalAmount)}</b></p>
+            ${order.status === "Completed" ? `<p class="status-completed">Order successfully completed.</p>` : ""}
+            ${steps
+              .map(
+                (step, index) => `
+              <div class="track-step ${index <= currentStep ? "active" : ""}">
+                <div class="dot"></div>
+                <div><b>${step}</b></div>
+              </div>
+            `,
+              )
+              .join("")}
+          </div>
+        `;
+          })
+          .join("");
+      }
+
+      async function renderAdmin() {
+        if (!currentUser || currentUser.role !== "admin") return;
+
+        try {
+          adminOrders = await api("/api/admin/orders");
+
+          const select = document.getElementById("orderSelect");
+
+          select.innerHTML = adminOrders.length
+            ? adminOrders
+                .map(
+                  (order) => `
+              <option value="${order.id}">
+                Order #${order.id} - ${escapeHTML(order.username)}
+              </option>
+            `,
+                )
+                .join("")
+            : `<option value="">No orders</option>`;
+
+          if (adminOrders.length) {
+            select.value = String(adminOrders[0].id);
+            showAdminOrderDetails();
+          } else {
+            document.getElementById("adminOrderDetails").innerHTML =
+              "There are currently no orders.";
+          }
+        } catch (err) {
+          error(err.message);
+        }
+      }
+
+      function showAdminOrderDetails() {
+        const id = Number(document.getElementById("orderSelect").value);
+        const order = adminOrders.find((item) => item.id === id);
+        const details = document.getElementById("adminOrderDetails");
+
+        if (!order) {
+          details.innerHTML = "Select an order to view its details.";
+          return;
+        }
+
+        document.getElementById("statusSelect").value = order.status;
+        details.innerHTML = `
+          <h3>Order #${order.id}</h3>
+          <p><b>Customer:</b> ${escapeHTML(order.username)}</p>
+          <p><b>Date:</b> ${formatDate(order.date)}</p>
+          <p><b>Current status:</b> ${escapeHTML(order.status)}</p>
+          <p><b>Items:</b></p>
+          <ul>${order.items.map((item) => `<li>${escapeHTML(item.name)} × ${item.qty} — ₱${formatMoney(item.price * item.qty)}</li>`).join("")}</ul>
+          <p class="admin-order-total"><b>Total: ₱${formatMoney(order.totalAmount)}</b></p>
+        `;
+      }
+
+      async function updateStatus() {
+        const id = Number(document.getElementById("orderSelect").value);
+        const status = document.getElementById("statusSelect").value;
+
+        if (!id) return error("Please select an order.");
+
+        try {
+          await api(`/api/admin/orders/${id}/status`, {
+            method: "PATCH",
+            body: JSON.stringify({ status }),
+          });
+
+          await renderAdmin();
+          toast("Order status updated.");
+        } catch (err) {
+          error(err.message);
+        }
+      }
+
+      async function deleteSelectedOrder() {
+        const id = Number(document.getElementById("orderSelect").value);
+        if (!id) return error("Please select an order.");
+        if (!confirm(`Delete order #${id}? This action cannot be undone.`))
+          return;
+
+        try {
+          await api(`/api/admin/orders/${id}`, { method: "DELETE" });
+          await renderAdmin();
+          toast(`Order #${id} deleted successfully.`);
+        } catch (err) {
+          error(err.message);
+        }
+      }
+
+      function toast(message) {
+        const element = document.getElementById("toast");
+        element.classList.remove("error");
+        element.innerText = message;
+        element.style.display = "block";
+
+        setTimeout(() => {
+          element.style.display = "none";
+        }, 2500);
+      }
+
+      function error(message) {
+        const element = document.getElementById("toast");
+        element.classList.add("error");
+        element.innerText = message;
+        element.style.display = "block";
+
+        setTimeout(() => {
+          element.style.display = "none";
+        }, 3000);
+      }
+
+      init();
+    </script>
+  </body>
+</html>
